@@ -68,6 +68,18 @@
       "enabled": true
     },
     {
+      "id": "qwen4-35b-a3b",
+      "label": "Qwen4-35B-A3B",
+      "repo": "Jackrong/Qwen4-35B-A3B-NVFP4",
+      "quant": "NVFP4-mixed",
+      "gib": 43.7,
+      "min_nodes": 1,
+      "nodes": [1, 2, 3],
+      "extra_args": ["--trust-remote-code"],
+      "tool_parser": "qwen4",
+      "enabled": true
+    },
+    {
       "id": "qwen3.6-35b-a3b",
       "label": "Qwen3.6-35B-A3B",
       "repo": "nvidia/Qwen3.6-35B-A3B-NVFP4",
