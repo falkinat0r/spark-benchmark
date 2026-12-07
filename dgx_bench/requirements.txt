@@ -1,0 +1,5 @@
+paramiko>=3.0
+huggingface_hub>=0.24
+datasets>=2.19
+pandas>=2.0
+matplotlib>=3.7

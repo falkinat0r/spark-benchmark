@@ -4,6 +4,22 @@
 
 Verglichen werden `qwen4:35b-a3b`, `qwen3.8:27b` und `qwen3.6:27b` auf **einer** Spark, lokal über Ollama mit einer gleichzeitigen Anfrage. Der HTML-Bericht ist nach dem ADVANCED UNIBYTE Styleguide 2026 gestaltet (Farbwerte exakt aus dem Farbfeld, Wortmarke zu 100 % schwarz, Schrift „AU Facit“ mit System-Fallback) und benennt alle drei Modelle in jeder Tabelle direkt. Die Prompts, Temperatur, Kontextgröße und Ausgabelimits sind je Vergleichspaar gleich.
 
+# Benchmark-Pack – ein Startbefehl
+
+Das Repo enthält drei Mess-Suiten. Ein Befehl öffnet das Menü:
+
+```bash
+python3 benchpack.py
+```
+
+| Menü | Suite | Startet | Detail-Doku |
+|---|---|---|---|
+| 1 | Qwen-Modellvergleich (Ollama, eine DGX Spark) | `bench.py` | Abschnitt *Schnellstart* |
+| 2 | Game-Bench „AU-Astro-Defender“ (Ollama) | `game_bench.py` | Abschnitt *Zweites Test-Skript* |
+| 3 | DGX-Bench: Leistung + Qualität (vLLM, 1–n DGX) | `dgx_bench/dgx_bench.py` | `dgx_bench/README.md` |
+
+Nach der Auswahl kann optional eine Argumente-Zeile ergänzt werden (z. B. `--rounds 1 --out results/x`); Enter übernimmt die Standards. Der Exit-Code des gewählten Runners wird 1:1 weitergereicht. Fehlt ein Paket, zeigt der Launcher einen Hinweis, startet aber auf Bestätigung trotzdem. Für tmux oder eigene Skripte gibt es einen nicht-interaktiven Modus, der Suite und Argumente direkt weiterreicht: `python3 benchpack.py 3 --ohne-fragen …` (auch die Aliase `qwen`, `game`, `dgx`). Jede Suite lässt sich selbstverständlich auch weiterhin direkt ausführen, wie in den folgenden Abschnitten beschrieben.
+
 ## Schnellstart für die Live-Demo
 
 Auf der Spark mit Python 3.11 oder neuer und dem Python-Standardmodul `sqlite3`. Ollama muss lokal erreichbar sein. V0.40.21 führt Qwen4 in den Release Notes. Alle drei Modelle vor dem Termin laden. Die llama.cpp-Varianten der Tags sind in der Registry mit rund 37 GB (`qwen4:35b-a3b`) sowie rund 18 GB (`qwen3.8:27b`, `qwen3.6:27b`) angegeben. Ollama führt die lokalen Modelle über seinen internen GGML/llama.cpp-Stack aus; die `ollama ps`-Ausgabe im Bericht kann diesen Backend nennen. [Ollama-Release](https://github.com/ollama/ollama/releases/tag/v0.40.21) · [Qwen4](https://ollama.com/library/qwen4:35b-a3b) · [Qwen3.8](https://ollama.com/library/qwen3.8:27b) · [Qwen3.6](https://ollama.com/library/qwen3.6:27b)

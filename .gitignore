@@ -4,3 +4,5 @@ __pycache__/
 results/
 kosten.json
 standard-suite.json
+dgx_bench/ergebnisse/
+dgx_bench/letzte_sitzung.json
