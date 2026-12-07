@@ -137,7 +137,7 @@ Die Zeitfenster sind Moderationsvorschläge. Die Laufzeit auf deiner Spark ist o
 python3 game_bench.py --out results/game-01
 ```
 
-Danach `results/game-01/report.html` öffnen; die erzeugten Spiele sind dort direkt per Link „Spiel öffnen“ erreichbar. Der Bericht vergleicht je Modell über alle Runden: **Gesamtzeit, Erster Text/TTFT, Decode-Rate (Token/s), Input- und Output-Tokens, Token-Summe, Codezeilen** plus eine automatische Anforderungs-Checkliste (Canvas, Animation, Steuerung, Leben, Neustart, keine externen Bibliotheken) – gestaltet im selben ADVANCED UNIBYTE Style wie `report.html`. Jede Runde ist ein frischer Chat; Temperatur 0, Seed 42, ohne Thinking, gemeinsames Ausgabelimit (Standard 4096 Output-Tokens). Für den kurzen Bühnendurchlauf `--rounds 1`, Teilmenge der Modelle über `--models TAG [TAG …]`.
+Danach `results/game-01/report.html` öffnen; die erzeugten Spiele sind dort direkt per Link „Spiel öffnen“ erreichbar. Der Bericht vergleicht je Modell über alle Runden: **Gesamtzeit, Erster Text/TTFT, Decode-Rate (Token/s), Input- und Output-Tokens, Token-Summe, Codezeilen** plus eine automatische Anforderungs-Checkliste (Canvas, Animation, Steuerung, Leben, Neustart, keine externen Bibliotheken) – gestaltet im selben ADVANCED UNIBYTE Style wie `report.html`. Jede Runde ist ein frischer Chat; Temperatur 0, Seed 42, ohne Thinking, gemeinsames Ausgabelimit (Standard 6144 Output-Tokens; bei 4096 liefen einzelne Modelle in der Praxis ins Limit). Für den kurzen Bühnendurchlauf `--rounds 1`, Teilmenge der Modelle über `--models TAG [TAG …]`.
 
 | Ausgabe | Inhalt |
 |---|---|

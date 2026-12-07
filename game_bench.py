@@ -272,7 +272,8 @@ def main():
                                             "Spiele der Modelle in einem HTML-Bericht vergleichen.")
     p.add_argument("--models", nargs="+", default=MODELS, metavar="MODELL")
     p.add_argument("--rounds", type=int, default=3, help="Messrunden (Standard 3)")
-    p.add_argument("--budget", type=int, default=4096, help="gemeinsames Ausgabelimit")
+    p.add_argument("--budget", type=int, default=6144,
+                   help="gemeinsames Ausgabelimit; vollständige Spiele brauchen rund 4.000 bis 6.000 Output-Tokens")
     p.add_argument("--out", type=Path, help="neues, noch nicht existierendes Verzeichnis")
     p.add_argument("--port", type=int, default=11434, help="lokaler Ollama-Port auf der Spark")
     p.add_argument("--note", default="", help="z.B. DGX-OS-Build, Powerprofil, weitere Last")
