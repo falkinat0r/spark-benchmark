@@ -101,8 +101,55 @@ je Schacht ein Laufwerk. Wie viele Zuordnungen haben genau zwei Laufwerke im eig
 Antworte nur mit der Anzahl als ganze Zahl.
 """, 135, "integer")
 
-DOMAINS = {"knowledge":"Wissen", "logic":"Logik", "sql":"Coding · SQL", "derangement":"Mathematik",
-           "capacity":"Mathematik", "decode":"Durchsatz"}
+add("dates", "Wie viele Kalendertage umfasst das Wartungsfenster?", """
+Zwischen dem 05.01.2026 und dem 07.12.2026 (beide Enddaten mitgezählt)
+liegt ein Wartungsfenster. Wie viele Kalendertage sind es?
+Antworte nur mit der Anzahl als ganze Zahl.
+""", 337, "integer")
+
+add("perm", "Drei Schichtfenster für sechs Techniker", """
+Sechs Technikerinnen und Techniker werden für drei unterschiedliche
+Schichtfenster ausgewählt und in einer festen Reihenfolge eingeteilt.
+Wie viele Möglichkeiten gibt es für Auswahl und Reihenfolge?
+Antworte nur mit der Anzahl als ganze Zahl.
+""", 120, "integer")
+
+add("logic2", "Welcher Alarm wurde ausgelöst?", """
+Genau einer der drei Alarmpfade P1, P2 und P3 wurde ausgelöst.
+P1 meldet: "Ich habe ausgelöst."
+P2 meldet: "P1 hat ausgelöst."
+P3 meldet: "Ich habe nicht ausgelöst."
+Der ausgelöste Pfad meldet die Wahrheit, die übrigen melden eine
+falsche Angabe. Welcher Pfad wurde ausgelöst?
+A) P1   B) P2   C) P3   D) Es ist nicht bestimmbar.
+Antworte nur mit dem passenden Buchstaben.
+""", "C", "letter")
+
+add("units", "Einheiten für die Bestandsmeldung", """
+Ein Bestandsreport nennt eine Leitungslänge von 2,5 km, 0,75 kg
+Klebeband und eine Laufzeit von 1,5 Stunden.
+Gib die Werte in den Basiseinheiten aus als JSON-Objekt mit den
+Schlüsseln meter, gramm und minuten. Alle drei Werte sind ganze Zahlen.
+""", {"meter": 2500, "gramm": 750, "minuten": 90})
+
+add("aggregate", "Tagesprotokoll zusammenfassen", """
+Hier sind acht Zeilen aus dem Backup-Tagesprotokoll:
+Zeile 1: INFO, Job J1, 12 GiB
+Zeile 2: ERROR, Job J2
+Zeile 3: WARN, Job J3
+Zeile 4: INFO, Job J1, 8 GiB
+Zeile 5: ERROR, Job J4
+Zeile 6: INFO, Job J2, 5 GiB
+Zeile 7: INFO, Job J3, 0 GiB
+Zeile 8: ERROR, Job J5
+Gib ein JSON-Objekt aus mit den Schlüsseln info, warn und error
+(Zeilenanzahl je Stufe) sowie info_gib (Summe der GiB aller INFO-Zeilen).
+Alle Werte sind ganze Zahlen.
+""", {"info": 4, "warn": 1, "error": 3, "info_gib": 25})
+
+DOMAINS = {"knowledge":"Wissen", "logic":"Logik", "logic2":"Logik", "sql":"Coding · SQL",
+           "derangement":"Mathematik", "capacity":"Mathematik", "dates":"Mathematik",
+           "perm":"Mathematik", "decode":"Durchsatz"}
 for key, item in CASES.items():
     item["suite"] = DOMAINS.get(key, "Betriebspraxis")
 
@@ -114,6 +161,9 @@ SQL_TESTS = [
     ([("v9", 8, 159, 200), ("v1", 1, 1, 1), ("v1", 8, 0, 0), ("v5", 8, 81, 100),
       ("v3", 3, 8, 10), ("v3", 1, 99, 100), ("v5", 9, 81, 100)], ["v3", "v5"]),
     ([("x", 1, 0, 10), ("y", 1, 9, 10), ("y", 2, 1, 10)], []),
+    ([("a", 5, 10, 10), ("b", 5, 5, 10), ("c", 9, 100, 200)], ["a"]),
+    ([("z", 1, 10, 50), ("z", 2, 10, 20), ("w", 3, 0, 0)], []),
+    ([("m", 2, 8, 10), ("n", 1, 16, 20), ("m", 9, 9, 10)], ["m", "n"]),
 ]
 
 

@@ -3,7 +3,7 @@ import json
 import math
 from pathlib import Path
 
-API_RATES = {"qwen4:35b-a3b": (0.06, 0.36), "qwen3.8:27b": (0.50, 3.00)}
+API_RATES = {"qwen3.6:27b": (0.60, 3.60), "qwen4:35b-a3b": (0.06, 0.36), "qwen3.8:27b": (0.50, 3.00)}
 PRICE_URL = "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
 
 

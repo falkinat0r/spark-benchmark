@@ -20,8 +20,8 @@ from report import render
 from economics import load_config
 from python_grade import PythonGrader
 
-MODELS = ["qwen4:35b-a3b", "qwen3.8:27b"]
-PLANS = {"live": (["knowledge", "logic", "sql", "derangement", "decode"], 1),
+MODELS = ["qwen3.6:27b", "qwen3.8:27b", "qwen4:35b-a3b"]
+PLANS = {"live": (["knowledge", "logic", "sql", "derangement", "decode"], 3),
          "ops-live": (["triage", "sql"], 1), "reference": (list(CASES), 4), "standard": ([], 1)}
 CONTEXT = 8192
 ROOT = Path(__file__).resolve().parent
@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent
 def args():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--profile", choices=PLANS, default="live")
-    p.add_argument("--models", nargs=2, default=MODELS, metavar=("MODEL_1", "MODEL_2"))
+    p.add_argument("--models", nargs="+", default=MODELS, metavar="MODELL")
     p.add_argument("--thinking", choices=["off", "default"], default="off")
     p.add_argument("--budget", type=int, default=None, help="gemeinsames Ausgabelimit für Fachaufgaben")
     p.add_argument("--out", type=Path, help="neues, noch nicht existierendes Verzeichnis")
@@ -202,8 +202,8 @@ def run(opt):
         raise ValueError("Mindestens eine Runde erforderlich.")
     config = load_config(opt.costs, opt.models)
     budget = opt.budget if opt.budget is not None else (1536 if opt.thinking == "default" else (1024 if opt.suite else 256))
-    if not 16 <= budget <= 3072 or len(set(opt.models)) != 2:
-        raise ValueError("Zwei verschiedene Modelle und ein Aufgabenlimit von 16 bis 3072 Tokens wählen.")
+    if not 16 <= budget <= 3072 or len(set(opt.models)) < 2:
+        raise ValueError("Mindestens zwei verschiedene Modelle und ein Aufgabenlimit von 16 bis 3072 Tokens wählen.")
     api = Ollama(opt.port)
     version = api.call("version")
     installed = {m["name"]: m for m in api.call("tags")["models"]}
@@ -219,15 +219,14 @@ def run(opt):
         models[model] = {"tag": tag, "details": s.get("details", {}), "thinking": s.get("thinking"),
                          "parameters": s.get("parameters"), "capabilities": s.get("capabilities"),
                          "template_sha256": hashlib.sha256((s.get("template") or "").encode()).hexdigest()}
-    if len({m["tag"]["digest"] for m in models.values()}) != 2:
-        raise ValueError("Beide Tags zeigen auf denselben Digest.")
+    if len({m["tag"]["digest"] for m in models.values()}) != len(models):
+        raise ValueError("Mehrere Tags zeigen auf denselben Digest.")
     if any(m["name"] not in opt.models for m in api.running()):
         raise RuntimeError("Ein weiteres Modell ist aktiv. Einen freien Zeitslot auf der Spark wählen.")
     grader = PythonGrader() if any(CASES[k]["kind"] == "python" for k in keys) else None
     out = opt.out or Path("results") / datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     out.mkdir(parents=True, exist_ok=False)
-    aliases = dict(zip(opt.models, ["B", "A"] if secrets.randbelow(2) else ["A", "B"]))
-    meta = {"version": version, "profile": opt.profile, "models": models, "aliases": aliases,
+    meta = {"version": version, "profile": opt.profile, "models": models,
             "utc": datetime.now(timezone.utc).isoformat(), "host": host_info(), "note": opt.note,
             "suite": suite_info, "costs": config, "grader_image": grader.image if grader else None,
             "case_index": {k: {"title": CASES[k]["title"], "suite": CASES[k]["suite"],
@@ -250,7 +249,7 @@ def run(opt):
             for m in order:
                 if api.running():
                     raise RuntimeError("Ollama ist vor Blockstart bereits belegt.")
-                print(f"Runde {rep+1}/{rounds} · Modell {aliases[m]} wird geladen …", flush=True)
+                print(f"Runde {rep+1}/{rounds} · Modell {m} wird geladen …", flush=True)
                 try:
                     warm = api.chat(m, "Gib nur das Wort OK aus.", 8, opt.thinking)
                     ps = api.running()
@@ -261,7 +260,7 @@ def run(opt):
                     for key in keys:
                         limit = 128 if key == "decode" else budget
                         print(f"  {CASES[key]['title']} …", flush=True)
-                        r = capture(api, opt, dict(model=m, alias=aliases[m], case=key,
+                        r = capture(api, opt, dict(model=m, case=key,
                                     round=rep+1, budget=limit, suite=CASES[key]["suite"]), key, limit, grader)
                         rows.append(r)
                         with (out / "raw.jsonl").open("a", encoding="utf-8") as f:

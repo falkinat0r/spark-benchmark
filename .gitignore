@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+results/
+kosten.json
+standard-suite.json
