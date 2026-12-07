@@ -1,0 +1,171 @@
+{
+  "_defaults": {
+    "image": "vllm-node:latest",
+    "util_pp1": 0.8,
+    "util_multi": 0.75,
+    "max_model_len": 8192,
+    "max_num_seqs": 32,
+    "env": {
+      "VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS": "1200",
+      "RAY_CGRAPH_get_timeout": "1200",
+      "RAY_memory_monitor_refresh_ms": "0",
+      "VLLM_ENGINE_READY_TIMEOUT_S": "2400",
+      "RAY_local_fs_capacity_threshold": "0.99"
+    }
+  },
+  "_workloads": [
+    {
+      "name": "chatbot",
+      "input_len": 512,
+      "output_len": 256,
+      "num_warmups": 2,
+      "seed": 42,
+      "num_prompts": { "1": 20, "8": 48, "16": 64, "32": 128 }
+    },
+    {
+      "name": "coding",
+      "input_len": 4096,
+      "output_len": 1024,
+      "num_warmups": 1,
+      "seed": 42,
+      "num_prompts": { "1": 8, "8": 24, "16": 48, "32": 64 }
+    }
+  ],
+  "_concurrency": [1, 8, 16, 32],
+  "models": [
+    {
+      "id": "nemotron-3.5-lightning-30b",
+      "label": "Nemotron-3.5-Lightning-30B-A3B",
+      "repo": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4",
+      "quant": "NVFP4-mixed",
+      "gib": 20.1,
+      "min_nodes": 1,
+      "nodes": [1, 2, 3],
+      "tool_parser": "qwen3_xml",
+      "enabled": true
+    },
+    {
+      "id": "qwen3.6-27b",
+      "label": "Qwen3.6-27B",
+      "repo": "nvidia/Qwen3.6-27B-NVFP4",
+      "quant": "NVFP4",
+      "gib": 20.4,
+      "min_nodes": 1,
+      "nodes": [1, 2, 3],
+      "extra_args": ["--limit-mm-per-prompt", "{\"image\":0,\"video\":0}"],
+      "tool_parser": "qwen3_xml",
+      "enabled": true
+    },
+    {
+      "id": "qwen3.8-27b",
+      "label": "Qwen3.8-27B",
+      "repo": "unsloth/Qwen3.8-27B-NVFP4",
+      "quant": "NVFP4-mixed",
+      "gib": 21.8,
+      "min_nodes": 1,
+      "nodes": [1, 2, 3],
+      "tool_parser": "qwen3_xml",
+      "enabled": true
+    },
+    {
+      "id": "qwen3.6-35b-a3b",
+      "label": "Qwen3.6-35B-A3B",
+      "repo": "nvidia/Qwen3.6-35B-A3B-NVFP4",
+      "quant": "NVFP4",
+      "gib": 21.9,
+      "min_nodes": 1,
+      "nodes": [1, 2, 3],
+      "tool_parser": "qwen3_xml",
+      "enabled": true
+    },
+    {
+      "id": "soofi-s-instruct",
+      "label": "Soofi-S-Instruct",
+      "repo": "Soofi-Project/Soofi-S-Instruct-Preview-FP8",
+      "quant": "FP8",
+      "gib": 31.0,
+      "min_nodes": 1,
+      "nodes": [1, 2, 3],
+      "extra_args": ["--trust-remote-code"],
+      "serve": {
+        "container_env": { "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1" }
+      },
+      "tool_parser": "qwen3_xml",
+      "enabled": false
+    },
+    {
+      "id": "qwen3.5-35b-a3b",
+      "label": "Qwen3.5-35B-A3B",
+      "repo": "Qwen/Qwen3.5-35B-A3B-FP8",
+      "quant": "FP8",
+      "gib": 34.9,
+      "min_nodes": 1,
+      "nodes": [1, 2, 3],
+      "tool_parser": "qwen3_xml",
+      "enabled": true
+    },
+    {
+      "id": "qwen3-next-80b-a3b",
+      "label": "Qwen3-Next-80B-A3B",
+      "repo": "nvidia/Qwen3-Next-80B-A3B-Instruct-NVFP4",
+      "quant": "NVFP4",
+      "gib": 47.3,
+      "min_nodes": 1,
+      "nodes": [1, 2, 3],
+      "tool_parser": "hermes",
+      "enabled": true
+    },
+    {
+      "id": "gpt-oss-120b-mxfp4",
+      "label": "gpt-oss-120b (MXFP4)",
+      "repo": "openai/gpt-oss-120b",
+      "quant": "MXFP4",
+      "gib": 60.8,
+      "min_nodes": 1,
+      "nodes": [1, 2, 3],
+      "download_exclude": ["metal/*", "original/*"],
+      "tool_parser": "openai",
+      "enabled": true
+    },
+    {
+      "id": "step-3.7-flash",
+      "label": "Step-3.7-Flash",
+      "repo": "stepfun-ai/Step-3.7-Flash-NVFP4",
+      "quant": "NVFP4",
+      "gib": 120.4,
+      "min_nodes": 2,
+      "nodes": [2, 3],
+      "extra_args": ["--trust-remote-code"],
+      "tool_parser": "step3p5",
+      "enabled": true
+    },
+    {
+      "id": "minimax-m2.7",
+      "label": "MiniMax M2.7",
+      "repo": "nvidia/MiniMax-M2.7-NVFP4",
+      "quant": "NVFP4",
+      "gib": 130.3,
+      "min_nodes": 2,
+      "nodes": [2, 3],
+      "extra_args": ["--trust-remote-code"],
+      "tool_parser": "minimax_m2",
+      "enabled": true
+    },
+    {
+      "id": "glm-4.6",
+      "label": "GLM-4.6",
+      "repo": "RedHatAI/GLM-4.6-NVFP4",
+      "quant": "NVFP4",
+      "gib": 194.5,
+      "min_nodes": 2,
+      "nodes": [2, 3],
+      "serve": {
+        "by_nodes": {
+          "2": { "util": 0.9, "max_model_len": 5632, "max_num_seqs": 16 }
+        }
+      },
+      "tool_parser": "glm47",
+      "enabled": true
+    }
+  ]
+}
