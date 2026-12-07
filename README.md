@@ -18,7 +18,7 @@ ollama ps
 python3 bench.py --profile live --out results/live-01
 ```
 
-Danach `results/live-01/report.html` lokal im Browser öffnen. Die HTML-Datei lässt sich allein auf den Präsentationsrechner kopieren. Warm-ups und Modellwechsel brauchen zusätzliche Zeit. Vor dem Workshop einmal auf der eigenen Spark proben. Bei einem zweiten Lauf einen neuen Ausgabeordner angeben oder `--out` weglassen. `live` misst standardmäßig 3 Runden und bildet Mittel- und Medianwerte; für einen kurzen Bühnendurchlauf `--rounds 1` angeben.
+Danach `results/live-01/report.html` lokal im Browser öffnen. Die HTML-Datei lässt sich allein auf den Präsentationsrechner kopieren. Warm-ups und Modellwechsel brauchen zusätzliche Zeit. Vor dem Workshop einmal auf der eigenen Spark proben. Bei einem zweiten Lauf einen neuen Ausgabeordner angeben oder `--out` weglassen. `live` misst standardmäßig 3 Runden und bildet Mittel- und Medianwerte; für einen kurzen Bühnendurchlauf `--rounds 1` angeben. Standardmäßig vergleichen alle drei Modelle; `--models TAG [TAG …]` wählt eine Teilmenge mit mindestens zwei verschiedenen Tags – auch Tags außerhalb der drei Standardmodelle.
 
 | Profil | Je Modell und Runde | Zweck |
 |---|---|---|
@@ -125,7 +125,7 @@ Die Zeitfenster sind Moderationsvorschläge. Die Laufzeit auf deiner Spark ist o
 
 ## Dateien eines Laufs
 
-- `report.html` enthält Projektion, Antworten je Modell, Auswertung über alle Runden, Latenzen als Mittel- und Medianwerte, Durchsatz und Kosten – gestaltet nach dem ADVANCED UNIBYTE Styleguide 2026.
+- `report.html` enthält Projektion, Antworten je Modell, Auswertung über alle Runden, Latenzen als Mittel- und Medianwerte, die Paarungs-Tabelle „Wer war schneller?“, Durchsatz und Kosten – gestaltet nach dem ADVANCED UNIBYTE Styleguide 2026.
 - `summary.json` enthält die Aggregation je Kategorie und Modell über alle Runden einschließlich Token- und Kostenkennzahlen.
 - `metrics.csv` und `raw.jsonl` enthalten Status, Abschlussgrund, Tokenzähler und Zeiten je Anfrage. JSONL enthält zusätzlich die sichtbare Antwort.
 - `manifest.json` enthält Parameter, Modell-Digests, Quantisierung, Template-Hashes, Hostinformationen, Code-Hashes, Quellen der Aufgabenauswahl, Messreihenfolge und ggf. Docker-Image-ID. Technische Fehler und unvollständige Läufe sind im Bericht gekennzeichnet.
