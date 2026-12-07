@@ -129,4 +129,23 @@ Die Zeitfenster sind Moderationsvorschläge. Die Laufzeit auf deiner Spark ist o
 - `summary.json` enthält die Aggregation je Kategorie und Modell über alle Runden einschließlich Token- und Kostenkennzahlen.
 - `metrics.csv` und `raw.jsonl` enthalten Status, Abschlussgrund, Tokenzähler und Zeiten je Anfrage. JSONL enthält zusätzlich die sichtbare Antwort.
 - `manifest.json` enthält Parameter, Modell-Digests, Quantisierung, Template-Hashes, Hostinformationen, Code-Hashes, Quellen der Aufgabenauswahl, Messreihenfolge und ggf. Docker-Image-ID. Technische Fehler und unvollständige Läufe sind im Bericht gekennzeichnet.
+## Zweites Test-Skript: Coding-Aufgabe „AU-Astro-Defender“
+
+`game_bench.py` ist eine eigenständige zweite Messung: Jedes Modell erhält dieselbe Aufgabe – ein spielbares Spiel in **einer einzigen HTML-Datei** („AU-Astro-Defender“, Pfeiltasten + Leertaste, Asteroiden, Punkte, drei Leben, Neustart-Knopf, dunkler Weltraum-Look, keine externen Bibliotheken) – und liefert das Ergebnis je Runde in einem frischen Chat. Der Runner löst die HTML-Datei aus dem Codeblock heraus, legt sie unter `games/<modell>/runde-N.html` ab und misst dieselben Grundlagen wie `bench.py`.
+
+```bash
+python3 game_bench.py --out results/game-01
+```
+
+Danach `results/game-01/report.html` öffnen; die erzeugten Spiele sind dort direkt per Link „Spiel öffnen“ erreichbar. Der Bericht vergleicht je Modell über alle Runden: **Gesamtzeit, Erster Text/TTFT, Decode-Rate (Token/s), Input- und Output-Tokens, Token-Summe, Codezeilen** plus eine automatische Anforderungs-Checkliste (Canvas, Animation, Steuerung, Leben, Neustart, keine externen Bibliotheken) – gestaltet im selben ADVANCED UNIBYTE Style wie `report.html`. Jede Runde ist ein frischer Chat; Temperatur 0, Seed 42, ohne Thinking, gemeinsames Ausgabelimit (Standard 4096 Output-Tokens). Für den kurzen Bühnendurchlauf `--rounds 1`, Teilmenge der Modelle über `--models TAG [TAG …]`.
+
+| Ausgabe | Inhalt |
+|---|---|
+| `report.html` | Vergleichsseite: Mittelwerte, alle Runden, Checkliste, Ergebnis- und Links zu den Spielen |
+| `raw.jsonl` | Je Messung Status, Tokenzähler, Zeiten, Codezeilen, Checklisten-Ergebnis |
+| `manifest.json` | Ollama-Version, Modell-Tags, Parameter, Zeitstempel, Quell-Hash |
+| `games/<modell>/runde-N.html` | Die vom Modell erzeugte, direkt im Browser spielbare Datei |
+
+Die Checkliste prüft nur, ob der Code die geforderten Bausteine enthält; sie ersetzt nicht das eigene Ausprobieren der Spiele im Browser. Ein `length`-Abschluss (Ausgabelimit) wird im Bericht gekennzeichnet, da das Spiel dann unvollständig sein kann.
+
 # spark-benchmark
