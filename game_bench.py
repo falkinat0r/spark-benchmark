@@ -286,7 +286,7 @@ def main():
     missing = [m for m in opt.models if m not in installed]
     if missing:
         raise ValueError("Lokal fehlende Tags: " + ", ".join(missing))
-    out = opt.out or Path("results") / "game-" + datetime.now().strftime("%Y%m%d-%H%M%S")
+    out = opt.out or Path("results") / ("game-" + datetime.now().strftime("%Y%m%d-%H%M%S"))
     out.mkdir(parents=True, exist_ok=False)
     meta = {"title": "AU-Astro-Defender: Coding-Vergleich",
             "subtitle": "Dasselbe Single-File-Spiel von jedem Modell: Wer liefert das lauffähige "
