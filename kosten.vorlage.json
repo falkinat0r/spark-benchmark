@@ -1,0 +1,9 @@
+{
+  "eur_per_kwh": null,
+  "hardware_eur": null,
+  "productive_lifetime_hours": null,
+  "models": {
+    "qwen4:35b-a3b": {"prefill_w": null, "decode_w": null},
+    "qwen3.8:27b": {"prefill_w": null, "decode_w": null}
+  }
+}
